@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+/* Tema noturno controlado por classe (next-themes) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Tokens — Tema Diurno (00-visao-geral 6.1 / 6.2 / 6.3) ───────────────── */
+:root {
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border: #e2e8f0;
+  --foreground: #0f172a;
+  --muted: #64748b;
+
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --primary-hover: #1d4ed8;
+  --primary-pressed: #1e40af;
+  --ring: #93c5fd;
+  --primary-soft: #eff6ff;
+  --link: #1d4ed8;
+
+  --status-ok: #16a34a;
+  --status-ok-soft: #dcfce7;
+  --status-low: #d97706;
+  --status-low-soft: #fef3c7;
+  --status-out: #dc2626;
+  --status-out-soft: #fee2e2;
+  --status-excess: #7c3aed;
+  --status-excess-soft: #ede9fe;
+  --status-expiring: #ea580c;
+  --status-expiring-soft: #ffedd5;
+  --status-watch: #ca8a04;
+  --status-watch-soft: #fef9c3;
+
+  --card-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+}
+
+/* ── Tokens — Tema Noturno ────────────────────────────────────────────────── */
+.dark {
+  --background: #0b1120;
+  --surface: #111827;
+  --surface-muted: #1f2937;
+  --border: #1f2937;
+  --foreground: #f1f5f9;
+  --muted: #94a3b8;
+
+  --primary: #3b82f6;
+  --primary-foreground: #0f172a;
+  --primary-hover: #60a5fa;
+  --primary-pressed: #2563eb;
+  --ring: #1d4ed8;
+  --primary-soft: #172554;
+  --link: #93c5fd;
+
+  --status-ok: #4ade80;
+  --status-ok-soft: rgb(22 163 74 / 0.18);
+  --status-low: #fbbf24;
+  --status-low-soft: rgb(217 119 6 / 0.2);
+  --status-out: #f87171;
+  --status-out-soft: rgb(220 38 38 / 0.2);
+  --status-excess: #a78bfa;
+  --status-excess-soft: rgb(124 58 237 / 0.22);
+  --status-expiring: #fb923c;
+  --status-expiring-soft: rgb(234 88 12 / 0.2);
+  --status-watch: #facc15;
+  --status-watch-soft: rgb(202 138 4 / 0.2);
+
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-primary-soft: var(--primary-soft);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+
+  --color-status-ok: var(--status-ok);
+  --color-status-ok-soft: var(--status-ok-soft);
+  --color-status-low: var(--status-low);
+  --color-status-low-soft: var(--status-low-soft);
+  --color-status-out: var(--status-out);
+  --color-status-out-soft: var(--status-out-soft);
+  --color-status-excess: var(--status-excess);
+  --color-status-excess-soft: var(--status-excess-soft);
+  --color-status-expiring: var(--status-expiring);
+  --color-status-expiring-soft: var(--status-expiring-soft);
+  --color-status-watch: var(--status-watch);
+  --color-status-watch-soft: var(--status-watch-soft);
+
+  --shadow-card: var(--card-shadow);
+  --font-sans: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Respeita "reduzir movimento" do sistema */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Faixa horizontal de categorias sem barra de scroll visível */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
