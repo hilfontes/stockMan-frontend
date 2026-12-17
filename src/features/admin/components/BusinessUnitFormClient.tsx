@@ -69,13 +69,13 @@ export function BusinessUnitFormClient({ unit, readOnly = false, contactOnly = f
         <Card>
           <CardHeader>
             <div>
-              <CardTitle>Remessas e Receção</CardTitle>
-              <p className="mt-1 text-sm text-muted">Regras aplicadas às remessas internas e às receções de fornecedor desta UN.</p>
+              <CardTitle>Requisições, Remessas e Receção</CardTitle>
+              <p className="mt-1 text-sm text-muted">Regras aplicadas às requisições, às remessas internas e às receções de fornecedor desta UN.</p>
             </div>
           </CardHeader>
           <CardContent>
             <fieldset disabled={locked} className="grid gap-4 md:grid-cols-3">
-              <legend className="sr-only">Remessas e Receção</legend>
+              <legend className="sr-only">Requisições, Remessas e Receção</legend>
               <div className="space-y-3 md:col-span-3">
                 <label className="flex items-start gap-2 text-sm">
                   <Checkbox
@@ -98,6 +98,22 @@ export function BusinessUnitFormClient({ unit, readOnly = false, contactOnly = f
                     </span>
                   </span>
                 </label>
+                <div role="group" aria-labelledby="stockVisible-title" aria-describedby="stockVisible-hint" className="space-y-2 pt-1">
+                  <p id="stockVisible-title" className="text-sm font-medium">
+                    Nas requisições, mostrar a quantidade em stock do armazém a:
+                  </p>
+                  <label className="flex items-start gap-2 text-sm">
+                    <Checkbox name="requisitionStockVisible" defaultChecked={unit?.requisitionStockVisible ?? false} className="mt-0.5" />
+                    Gestor da loja
+                  </label>
+                  <label className="flex items-start gap-2 text-sm">
+                    <Checkbox name="requisitionStockVisibleToOperators" defaultChecked={unit?.requisitionStockVisibleToOperators ?? false} className="mt-0.5" />
+                    Operador da loja
+                  </label>
+                  <p id="stockVisible-hint" className="text-xs text-muted">
+                    Desligado, o perfil vê apenas Disponível ou Indisponível. O Super Admin vê sempre a quantidade.
+                  </p>
+                </div>
               </div>
               <Field label="Variação de custo que exige aprovação (%)" htmlFor="costVarianceAlertPct" error={e?.costVarianceAlertPct} hint="Entre 0 e 1000">
                 <Input

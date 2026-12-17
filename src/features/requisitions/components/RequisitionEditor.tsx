@@ -34,7 +34,7 @@ function groupByUnit(points: RequisitionPointOption[]) {
   return [...groups.values()];
 }
 
-/** Passo 2.2 — disponibilidade no fornecedor: quantidade só com acesso ao ponto; senão Disponível/Indisponível. */
+/** Passo 2.2 — disponibilidade no fornecedor: quantidade com acesso ao ponto ou se a UN o permitir; senão Disponível/Indisponível. */
 export function SupplyingAvailabilityCell({ availability, unitCode, requested = 0 }: { availability: SupplyingAvailability | null; unitCode: string; requested?: number }) {
   if (!availability) return <span className="text-muted">—</span>;
   if (!availability.detailed) {
@@ -213,7 +213,7 @@ export function RequisitionEditor({ requesting, supplying, initial, notice }: Re
             htmlFor="supplyingStockPointId"
             required
             error={fieldErrors?.supplyingStockPointId}
-            hint={supplyingPoint && !supplyingPoint.accessible ? 'Sem acesso a este ponto: vê apenas se cada produto está disponível' : 'Ponto que vai atender o pedido'}
+            hint={supplyingPoint && !supplyingPoint.stockVisible ? 'Vê apenas se cada produto está disponível neste ponto' : 'Ponto que vai atender o pedido'}
           >
             <Select id="supplyingStockPointId" value={supplyingId} onChange={(e) => setSupplyingId(e.target.value)} required>
               <option value="" disabled>

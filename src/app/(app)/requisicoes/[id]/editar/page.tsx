@@ -26,7 +26,7 @@ export default async function EditRequisitionPage({ params }: { params: Promise<
   // O ponto requisitante atual tem de constar das opções mesmo que tenha perdido acesso.
   const requesting = points.requesting.some((p) => p.id === h.requestingStockPointId)
     ? points.requesting
-    : [...points.requesting, { ...requisition.requesting, accessible: true }];
+    : [...points.requesting, { ...requisition.requesting, accessible: true, stockVisible: true }];
 
   return (
     <div>

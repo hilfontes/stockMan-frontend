@@ -34,6 +34,8 @@ export interface RequisitionPointRef {
 
 export interface RequisitionPointOption extends RequisitionPointRef {
   accessible: boolean;
+  /** Vê as quantidades em stock deste ponto ao requisitar. */
+  stockVisible: boolean;
 }
 
 export interface RequisitionPoints {
@@ -83,7 +85,7 @@ export interface StockSnapshot {
   maxStock: number | null;
 }
 
-/** Disponibilidade no ponto fornecedor: detalhada só com acesso ao ponto (UC-T09 2.2). */
+/** Disponibilidade no ponto fornecedor: detalhada com acesso ao ponto ou se a UN o permitir (UC-T09 2.2). */
 export type SupplyingAvailability =
   | { detailed: true; quantity: number; reserved: number; available: number; inStock: boolean }
   | { detailed: false; quantity: null; reserved: null; available: null; inStock: boolean };

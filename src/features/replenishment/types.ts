@@ -10,6 +10,7 @@ export interface SuggestedOrigin {
   name: string | null;
   businessUnitId: string | null;
   businessUnitName: string | null;
+  /** null quando o utilizador não pode ver o stock do ponto. */
   surplus: number | null;
   sameBusinessUnit: boolean;
   /** O utilizador tem acesso ao ponto (pode criar a remessa a partir dele). */

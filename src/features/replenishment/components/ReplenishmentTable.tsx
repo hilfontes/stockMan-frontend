@@ -137,7 +137,8 @@ export function ReplenishmentTable({ rows, canAct }: ReplenishmentTableProps) {
                     <>
                       <p className="whitespace-nowrap">{o.name}</p>
                       <p className="text-xs text-muted">
-                        {o.sameBusinessUnit ? 'Mesma UN' : o.businessUnitName} · excedente {formatQuantity(o.surplus ?? 0)}
+                        {o.sameBusinessUnit ? 'Mesma UN' : o.businessUnitName}
+                        {o.surplus !== null && ` · excedente ${formatQuantity(o.surplus)}`}
                       </p>
                     </>
                   )}

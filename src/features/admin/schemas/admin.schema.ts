@@ -39,6 +39,8 @@ export const businessUnitSchema = z.object({
   // Remessas e Receção (só o Super Admin altera)
   blindReceiving: z.boolean(),
   allowSelfApproval: z.boolean(),
+  requisitionStockVisible: z.boolean(),
+  requisitionStockVisibleToOperators: z.boolean(),
   costVarianceAlertPct: optionalInt(0, 1000),
   minShelfLifeDays: optionalInt(0, 3650),
   transitAlertDays: optionalInt(1, 365),

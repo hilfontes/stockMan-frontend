@@ -28,6 +28,10 @@ export interface BusinessUnit {
   blindReceiving: boolean;
   /** O criador da remessa pode aprová-la. */
   allowSelfApproval: boolean;
+  /** Gestores de outros pontos veem a quantidade em stock dos pontos desta UN nas requisições. */
+  requisitionStockVisible: boolean;
+  /** O mesmo para os Operadores de outros pontos. */
+  requisitionStockVisibleToOperators: boolean;
   /** Variação de custo (%) na receção que exige aprovação. */
   costVarianceAlertPct: number;
   /** Validade mínima aceitável na receção (dias). */
