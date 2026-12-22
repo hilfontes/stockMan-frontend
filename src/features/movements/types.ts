@@ -12,6 +12,8 @@ export const MOVEMENT_TYPES = [
   'ADJUSTMENT',
   'SUPPLIER_RETURN',
   'RETURN_RECEIPT',
+  'SALE',
+  'SALE_CANCELLATION',
   'REVERSAL',
 ] as const;
 
@@ -23,7 +25,8 @@ export type MovementDocumentType =
   | 'INITIAL_STOCK'
   | 'INVENTORY'
   | 'ADJUSTMENT'
-  | 'SUPPLIER_RETURN';
+  | 'SUPPLIER_RETURN'
+  | 'SALE';
 
 export const MOVEMENT_TYPE_LABELS: Record<MovementType, string> = {
   INITIAL_STOCK: 'Stock Inicial',
@@ -35,6 +38,8 @@ export const MOVEMENT_TYPE_LABELS: Record<MovementType, string> = {
   ADJUSTMENT: 'Ajuste / Quebra',
   SUPPLIER_RETURN: 'Devolução a Fornecedor',
   RETURN_RECEIPT: 'Devolução Recebida',
+  SALE: 'Venda',
+  SALE_CANCELLATION: 'Anulação de Venda',
   REVERSAL: 'Estorno',
 };
 
@@ -48,6 +53,8 @@ export const MOVEMENT_TYPE_TONES: Record<MovementType, BadgeTone> = {
   ADJUSTMENT: 'expiring',
   SUPPLIER_RETURN: 'watch',
   RETURN_RECEIPT: 'watch',
+  SALE: 'ok',
+  SALE_CANCELLATION: 'low',
   REVERSAL: 'out',
 };
 
@@ -65,6 +72,7 @@ const DOCUMENT_BASE: Partial<Record<string, string>> = {
   INVENTORY: ROUTES.inventory,
   ADJUSTMENT: ROUTES.adjustments,
   SUPPLIER_RETURN: ROUTES.returns,
+  SALE: ROUTES.sales,
 };
 
 /**

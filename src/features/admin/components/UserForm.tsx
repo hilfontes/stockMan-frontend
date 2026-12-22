@@ -129,13 +129,19 @@ export function UserForm({ user, businessUnits, assignableRoles, notice }: UserF
           <CardTitle>Permissões adicionais</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-2 sm:grid-cols-3">
-          {PERMISSIONS.filter((p) => p !== 'VIEW_ALL_BUSINESS_UNITS' || role === 'VIEWER').map((p) => (
+          {PERMISSIONS.filter((p) => (p !== 'VIEW_ALL_BUSINESS_UNITS' || role === 'VIEWER') && (p !== 'SELL' || (role !== 'VIEWER' && !isSuperAdmin))).map((p) => (
             <label key={p} className="flex items-center gap-2 text-sm">
               <Checkbox name="permissions" value={p} defaultChecked={user?.permissions.includes(p)} />
               {PERMISSION_LABELS[p]}
             </label>
           ))}
           {e?.permissions && <p className="text-xs text-status-out">{e.permissions[0]}</p>}
+          {role !== 'VIEWER' && (
+            <p className="text-xs text-muted sm:col-span-3">
+              <span className="font-medium">Vender</span>: registar vendas nos pontos de stock deste utilizador que estão marcados para vender.
+              {isSuperAdmin ? ' O Super Admin pode sempre vender.' : ''}
+            </p>
+          )}
         </CardContent>
       </Card>
 

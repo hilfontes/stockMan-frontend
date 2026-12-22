@@ -15,6 +15,7 @@ import {
   type LucideIcon,
   PackageCheck,
   RefreshCw,
+  ShoppingCart,
   ScrollText,
   Settings,
   SlidersHorizontal,
@@ -50,4 +51,5 @@ export const NAV_ICONS: Record<NavIcon, LucideIcon> = {
   organizations: Globe,
   sessions: MonitorSmartphone,
   mail: Mail,
+  sales: ShoppingCart,
 };

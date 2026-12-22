@@ -48,6 +48,10 @@ export interface BusinessUnit {
   returnApprovalLimit: number;
   /** UC-T10 — retorno à origem por dano ou engano dispensa aprovação. */
   returnAutoApproveTransfers: boolean;
+  /** UC-S16 — IVA (%) nas vendas quando o produto não tem taxa própria. */
+  saleTaxRate: number;
+  /** UC-S16 — os preços de venda já incluem o IVA. */
+  salePricesIncludeTax: boolean;
   status: RecordStatus;
 }
 
@@ -139,4 +143,5 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   MANAGE_CATALOG: 'Gerir Catálogo',
   APPROVE_ADJUSTMENTS: 'Aprovar ajustes',
   VIEW_ALL_BUSINESS_UNITS: 'Ver todas as UN',
+  SELL: 'Vender',
 };

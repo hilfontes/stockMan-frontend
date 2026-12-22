@@ -1,5 +1,5 @@
 export type Role = 'PLATFORM_ADMIN' | 'SUPER_ADMIN' | 'BU_ADMIN' | 'STOCK_MANAGER' | 'WAREHOUSE_OPERATOR' | 'VIEWER';
-export type Permission = 'MANAGE_CATALOG' | 'APPROVE_ADJUSTMENTS' | 'VIEW_ALL_BUSINESS_UNITS';
+export type Permission = 'MANAGE_CATALOG' | 'APPROVE_ADJUSTMENTS' | 'VIEW_ALL_BUSINESS_UNITS' | 'SELL';
 export type RecordStatus = 'ACTIVE' | 'INACTIVE';
 export type UserStatus = 'PENDING_ACTIVATION' | 'ACTIVE' | 'INACTIVE';
 export type ThemePreference = 'system' | 'light' | 'dark';

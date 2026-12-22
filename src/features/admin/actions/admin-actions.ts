@@ -12,7 +12,7 @@ import { businessUnitContactSchema, businessUnitSchema, stockPointSchema, userSc
 import type { User } from '../types';
 
 const SP_FLAGS = ['sellable', 'canSendTransfers', 'canReceiveTransfers', 'canReceiveFromSuppliers'];
-const BU_FLAGS = ['requiresInternalTransferApproval', 'blindReceiving', 'allowSelfApproval', 'requisitionStockVisible', 'requisitionStockVisibleToOperators', 'returnAutoApproveTransfers'];
+const BU_FLAGS = ['requiresInternalTransferApproval', 'blindReceiving', 'allowSelfApproval', 'requisitionStockVisible', 'requisitionStockVisibleToOperators', 'returnAutoApproveTransfers', 'salePricesIncludeTax'];
 
 function invalid(issues: { path: PropertyKey[]; message: string }[]): ActionState {
   return { ok: false, error: 'Verifique os campos assinalados', fieldErrors: fieldErrorsFromZod(issues) };

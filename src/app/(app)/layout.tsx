@@ -22,7 +22,7 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
       <ThemeSync preference={session.user.theme} />
       <IdleGuard idleMinutes={session.security.idleMinutes} warningMinutes={session.security.warningMinutes} />
       <AppShell
-        sections={navigationFor(session.user.role)}
+        sections={navigationFor(session.user.role, session.user.permissions)}
         badges={badges}
         showSearch={!isPlatform}
         contextSelector={

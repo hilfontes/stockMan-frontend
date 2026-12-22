@@ -17,6 +17,7 @@ export const ROUTES = {
   expiry: '/validades',
   returns: '/devolucoes',
   movements: '/movimentos',
+  sales: '/vendas',
   categories: '/catalogo/categorias',
   products: {
     list: '/catalogo/produtos',

@@ -170,6 +170,27 @@ export function BusinessUnitFormClient({ unit, readOnly = false, contactOnly = f
             </fieldset>
           </CardContent>
         </Card>
+
+        <Card>
+          <CardHeader>
+            <div>
+              <CardTitle>Vendas</CardTitle>
+              <p className="mt-1 text-sm text-muted">IVA usado nas vendas dos pontos desta UN. Um produto com taxa de IVA própria usa a sua.</p>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <fieldset disabled={locked} className="grid gap-4 md:grid-cols-3">
+              <legend className="sr-only">Vendas</legend>
+              <Field label="IVA por omissão (%)" htmlFor="saleTaxRate" error={e?.saleTaxRate} hint="Entre 0 e 100">
+                <Input id="saleTaxRate" name="saleTaxRate" type="number" min={0} max={100} step="0.01" defaultValue={unit?.saleTaxRate ?? 14} />
+              </Field>
+              <label className="flex items-start gap-2 self-end pb-2 text-sm md:col-span-2">
+                <Checkbox name="salePricesIncludeTax" defaultChecked={unit?.salePricesIncludeTax ?? true} className="mt-0.5" />
+                Os preços de venda dos produtos já incluem o IVA
+              </label>
+            </fieldset>
+          </CardContent>
+        </Card>
       </fieldset>
 
       {!readOnly && (

@@ -1,11 +1,11 @@
-import type { Role } from '@/types/api';
+import type { Permission, Role } from '@/types/api';
 import { ROUTES } from './routes';
 
 export type NavIcon =
   | 'dashboard' | 'stock-points' | 'stock' | 'replenishment' | 'transfers' | 'requisitions' | 'receiving'
   | 'inventory' | 'adjustments' | 'expiry' | 'returns' | 'movements' | 'categories' | 'products'
   | 'suppliers' | 'reports' | 'business-units' | 'users' | 'settings' | 'audit' | 'organizations'
-  | 'sessions' | 'mail';
+  | 'sessions' | 'mail' | 'sales';
 
 export type NavBadgeKey = 'replenishment' | 'transfers' | 'requisitions' | 'expiry';
 
@@ -15,6 +15,8 @@ export interface NavItem {
   icon: NavIcon;
   roles: readonly Role[];
   badge?: NavBadgeKey;
+  /** Permissão adicional exigida (o Super Admin vê sempre) */
+  permission?: Permission;
 }
 
 export interface NavSection {
@@ -52,6 +54,10 @@ export const NAVIGATION: NavSection[] = [
     ],
   },
   {
+    title: 'Vendas',
+    items: [{ label: 'Vendas', href: ROUTES.sales, icon: 'sales', roles: OPERATIONS, permission: 'SELL' }],
+  },
+  {
     title: 'Catálogo',
     items: [
       { label: 'Categorias', href: ROUTES.categories, icon: 'categories', roles: ORG },
@@ -86,10 +92,12 @@ export const NAVIGATION: NavSection[] = [
   },
 ];
 
-export function navigationFor(role: Role): NavSection[] {
+export function navigationFor(role: Role, permissions: readonly Permission[] = []): NavSection[] {
   return NAVIGATION.map((section) => ({
     ...section,
-    items: section.items.filter((item) => item.roles.includes(role)),
+    items: section.items.filter(
+      (item) => item.roles.includes(role) && (!item.permission || role === 'SUPER_ADMIN' || permissions.includes(item.permission)),
+    ),
   })).filter((section) => section.items.length > 0);
 }
 

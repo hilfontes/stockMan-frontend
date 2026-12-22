@@ -14,6 +14,11 @@ const optionalAmount = z.preprocess(
   z.coerce.number({ error: 'Indique um valor' }).min(0, 'Não pode ser negativo').optional(),
 );
 /** Inteiro opcional (campo vazio → omitido, a API aplica o valor por omissão). */
+const optionalPct = z.preprocess(
+  (v) => (v === null || v === '' ? undefined : typeof v === 'string' ? v.replace(',', '.') : v),
+  z.coerce.number({ error: 'Indique um valor' }).min(0, 'Não pode ser negativo').max(100, 'Máximo 100%').optional(),
+);
+
 const optionalInt = (min: number, max: number) =>
   z.preprocess(
     (v) => (v === null || v === '' ? undefined : v),
@@ -50,6 +55,9 @@ export const businessUnitSchema = z.object({
   inventoryTolerancePct: optionalInt(0, 100),
   returnApprovalLimit: optionalAmount,
   returnAutoApproveTransfers: z.boolean(),
+  // Vendas (UC-S16)
+  saleTaxRate: optionalPct,
+  salePricesIncludeTax: z.boolean(),
 });
 
 /** UC-S01 A1 — O Administrador da UN só altera os contactos. */
@@ -80,7 +88,7 @@ export const stockPointSchema = z.object({
 });
 
 export const ORG_ROLES = ['SUPER_ADMIN', 'BU_ADMIN', 'STOCK_MANAGER', 'WAREHOUSE_OPERATOR', 'VIEWER'] as const;
-export const PERMISSIONS = ['MANAGE_CATALOG', 'APPROVE_ADJUSTMENTS', 'VIEW_ALL_BUSINESS_UNITS'] as const;
+export const PERMISSIONS = ['MANAGE_CATALOG', 'APPROVE_ADJUSTMENTS', 'VIEW_ALL_BUSINESS_UNITS', 'SELL'] as const;
 
 export const userSchema = z
   .object({
