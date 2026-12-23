@@ -15,6 +15,11 @@ export function formatQuantity(value: number): string {
   return formatNumber(value, 3);
 }
 
+/** Valor com 2 casas decimais fixas, como nos documentos fiscais. Ex.: "AOA 162 280,70". */
+export function formatAmount(value: number, currency = 'AOA'): string {
+  return `${currency} ${new Intl.NumberFormat(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)}`;
+}
+
 /** Ex.: "AOA 10 356 788" (cartões de resumo e listas). */
 export function formatMoney(value: number, currency = 'AOA', maximumFractionDigits = 0): string {
   return `${currency} ${formatNumber(value, maximumFractionDigits)}`;

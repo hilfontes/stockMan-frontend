@@ -9,7 +9,7 @@ import { PAYMENT_LABEL } from '@/features/sales/labels';
 import { getSale } from '@/features/sales/queries/get-sales';
 import { SALE_ROUTES } from '@/features/sales/routes';
 import { isApiError } from '@/lib/api/errors';
-import { formatDateTime, formatMoney, formatNumber, formatQuantity } from '@/lib/utils';
+import { formatAmount, formatDateTime, formatNumber, formatQuantity } from '@/lib/utils';
 
 export const metadata: Metadata = { title: 'Fatura' };
 
@@ -117,10 +117,10 @@ export default async function SaleInvoicePrintPage({ params }: { params: Promise
                 <td className="py-1.5 pr-2 text-right whitespace-nowrap tabular-nums">
                   {formatQuantity(l.quantity)} {l.product.unitCode}
                 </td>
-                <td className="py-1.5 pr-2 text-right tabular-nums">{formatMoney(l.unitPrice, currency, 2)}</td>
+                <td className="py-1.5 pr-2 text-right tabular-nums">{formatAmount(l.unitPrice, currency)}</td>
                 <td className="py-1.5 pr-2 text-right tabular-nums">{l.discountPct > 0 ? `${formatNumber(l.discountPct, 2)}%` : '—'}</td>
                 <td className="py-1.5 pr-2 text-right tabular-nums">{formatNumber(l.taxRate, 2)}%</td>
-                <td className="py-1.5 text-right tabular-nums">{formatMoney(l.total, currency, 2)}</td>
+                <td className="py-1.5 text-right tabular-nums">{formatAmount(l.total, currency)}</td>
               </tr>
             ))}
           </tbody>
@@ -139,8 +139,8 @@ export default async function SaleInvoicePrintPage({ params }: { params: Promise
               {taxSummary.map((t) => (
                 <tr key={t.rate}>
                   <td className="py-0.5 pr-4">{formatNumber(t.rate, 2)}%</td>
-                  <td className="py-0.5 pr-4 text-right tabular-nums">{formatMoney(t.base, currency, 2)}</td>
-                  <td className="py-0.5 text-right tabular-nums">{formatMoney(t.tax, currency, 2)}</td>
+                  <td className="py-0.5 pr-4 text-right tabular-nums">{formatAmount(t.base, currency)}</td>
+                  <td className="py-0.5 text-right tabular-nums">{formatAmount(t.tax, currency)}</td>
                 </tr>
               ))}
             </tbody>
@@ -150,15 +150,15 @@ export default async function SaleInvoicePrintPage({ params }: { params: Promise
             {s.discountTotal > 0 && (
               <>
                 <dt className="text-slate-600">Descontos</dt>
-                <dd className="pl-6 text-right tabular-nums">{formatMoney(s.discountTotal, currency, 2)}</dd>
+                <dd className="pl-6 text-right tabular-nums">{formatAmount(s.discountTotal, currency)}</dd>
               </>
             )}
             <dt className="text-slate-600">Total sem IVA</dt>
-            <dd className="pl-6 text-right tabular-nums">{formatMoney(s.netTotal, currency, 2)}</dd>
+            <dd className="pl-6 text-right tabular-nums">{formatAmount(s.netTotal, currency)}</dd>
             <dt className="text-slate-600">Total do IVA</dt>
-            <dd className="pl-6 text-right tabular-nums">{formatMoney(s.taxTotal, currency, 2)}</dd>
+            <dd className="pl-6 text-right tabular-nums">{formatAmount(s.taxTotal, currency)}</dd>
             <dt className="border-t-2 border-slate-900 pt-1 text-base font-bold">Total a pagar</dt>
-            <dd className="border-t-2 border-slate-900 pt-1 pl-6 text-right text-base font-bold tabular-nums">{formatMoney(s.total, currency, 2)}</dd>
+            <dd className="border-t-2 border-slate-900 pt-1 pl-6 text-right text-base font-bold tabular-nums">{formatAmount(s.total, currency)}</dd>
           </dl>
         </section>
 
