@@ -6,19 +6,18 @@ import { SALE_ROUTES } from '../routes';
 import type { SaleListRow } from '../types';
 import { SaleStatusBadge } from './SaleBadges';
 
-/** UC-S16 — lista de vendas. */
+/** UC-S16 — lista de vendas (cada venda é uma fatura). */
 export function SaleTable({ rows, currency }: { rows: SaleListRow[]; currency: string }) {
   return (
     <Table>
       <THead>
         <tr>
-          <TH>Venda</TH>
+          <TH>Fatura</TH>
           <TH>Data</TH>
           <TH>Ponto de venda</TH>
           <TH>Cliente</TH>
           <TH>Pagamento</TH>
           <TH>Estado</TH>
-          <TH>Fatura</TH>
           <TH className="text-right">IVA</TH>
           <TH className="text-right">Total</TH>
         </tr>
@@ -45,7 +44,6 @@ export function SaleTable({ rows, currency }: { rows: SaleListRow[]; currency: s
             <TD>
               <SaleStatusBadge status={r.status} />
             </TD>
-            <TD className="font-mono text-xs">{r.fiscalDocumentNumber ?? <span className="text-muted">—</span>}</TD>
             <TD className="text-right whitespace-nowrap tabular-nums">{formatMoney(r.taxTotal, currency, 2)}</TD>
             <TD className={cn('text-right font-medium whitespace-nowrap tabular-nums', r.status === 'CANCELLED' && 'text-muted line-through')}>
               {formatMoney(r.total, currency, 2)}

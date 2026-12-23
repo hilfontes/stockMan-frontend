@@ -61,14 +61,14 @@ const saleSchema = z.object({
 
 export type CreateSaleInput = z.input<typeof saleSchema>;
 
-/** Regista a venda: o stock sai de imediato. */
+/** Regista a venda: emite a fatura e o stock sai de imediato. */
 export async function createSale(input: CreateSaleInput): Promise<CommandResult> {
   const parsed = saleSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error.issues);
   try {
     const result = await api.post<{ id: string; number: string }>('/sales', parsed.data);
     refresh(result.id);
-    return { ok: true, id: result.id, number: result.number, message: `Venda ${result.number} registada — stock atualizado` };
+    return { ok: true, id: result.id, number: result.number, message: `Fatura ${result.number} emitida — stock atualizado` };
   } catch (error) {
     return toCommandError(error);
   }
@@ -89,7 +89,7 @@ export async function searchSaleProducts(query: { stockPointId: string; search?:
   }
 }
 
-/** Anula a venda e devolve o stock. */
+/** Anula a fatura e devolve o stock. */
 export async function cancelSale(id: string, reason: string): Promise<CommandResult> {
   if (!uuid.safeParse(id).success) return { ok: false, error: 'Pedido inválido' };
   const parsed = z.object({ reason: z.string().trim().min(3, 'Indique o motivo (mínimo 3 caracteres)').max(500) }).safeParse({ reason });
@@ -97,22 +97,9 @@ export async function cancelSale(id: string, reason: string): Promise<CommandRes
   try {
     await api.post(`/sales/${id}/cancel`, parsed.data);
     refresh(id);
-    return { ok: true, message: 'Venda anulada — os produtos voltaram ao stock' };
+    return { ok: true, message: 'Fatura anulada — os produtos voltaram ao stock' };
   } catch (error) {
     return toCommandError(error);
   }
 }
 
-/** Guarda o número da fatura emitida no programa certificado (vazio apaga). */
-export async function setFiscalDocument(id: string, fiscalDocumentNumber: string): Promise<CommandResult> {
-  if (!uuid.safeParse(id).success) return { ok: false, error: 'Pedido inválido' };
-  const parsed = z.object({ fiscalDocumentNumber: z.string().trim().max(60, 'Máximo 60 caracteres') }).safeParse({ fiscalDocumentNumber });
-  if (!parsed.success) return invalid(parsed.error.issues);
-  try {
-    await api.put(`/sales/${id}/fiscal-document`, { fiscalDocumentNumber: parsed.data.fiscalDocumentNumber || undefined });
-    refresh(id);
-    return { ok: true, message: parsed.data.fiscalDocumentNumber ? 'Número da fatura guardado' : 'Número da fatura removido' };
-  } catch (error) {
-    return toCommandError(error);
-  }
-}

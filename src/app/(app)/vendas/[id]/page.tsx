@@ -20,7 +20,7 @@ import { formatDateTime, formatMoney, formatNumber, formatQuantity, param, toQue
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const detail = await getSale(id).catch(() => null);
-  return { title: detail?.sale.number ?? 'Venda' };
+  return { title: detail?.sale.number ? `Fatura ${detail.sale.number}` : 'Fatura' };
 }
 
 function Info({ label, children }: { label: string; children: ReactNode }) {
@@ -32,7 +32,7 @@ function Info({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** UC-S16 — Detalhe da venda. */
+/** UC-S16 — Detalhe da venda (a fatura). */
 export default async function SaleDetailPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<SearchParamsRecord> }) {
   const { id } = await params;
   const query = await searchParams;
@@ -57,11 +57,13 @@ export default async function SaleDetailPage({ params, searchParams }: { params:
             <ArrowLeft className="size-4" aria-hidden /> Vendas
           </Link>
           <div className="mt-1 flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{s.number}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              <span className="text-muted">Fatura</span> {s.number}
+            </h1>
             <SaleStatusBadge status={s.status} />
           </div>
           <p className="mt-1 text-sm text-muted">
-            Registada por {s.users.createdBy?.name ?? '—'} em {formatDateTime(s.createdAt)}
+            Emitida por {s.users.createdBy?.name ?? '—'} em {formatDateTime(s.createdAt)}
           </p>
         </div>
         <SaleActions detail={detail} />
@@ -74,13 +76,10 @@ export default async function SaleDetailPage({ params, searchParams }: { params:
           {s.cancellationReason ? `: ${s.cancellationReason}` : ''}. Os produtos voltaram ao stock.
         </Alert>
       )}
-      {s.status === 'ISSUED' && !s.fiscalDocumentNumber && (
-        <Alert tone="info">Depois de emitir a fatura no programa certificado, indique aqui o número dela para ligar os dois documentos.</Alert>
-      )}
 
       <Card>
         <CardContent>
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Info label="Ponto de venda">
               <span className="font-medium">{detail.point.name}</span>
               <span className="block text-xs text-muted">
@@ -94,7 +93,6 @@ export default async function SaleDetailPage({ params, searchParams }: { params:
               )}
             </Info>
             <Info label="Pagamento">{PAYMENT_LABEL[s.paymentMethod]}</Info>
-            <Info label="Nº da fatura">{s.fiscalDocumentNumber ? <span className="font-mono">{s.fiscalDocumentNumber}</span> : '—'}</Info>
           </dl>
           {s.notes && (
             <div className="mt-4">

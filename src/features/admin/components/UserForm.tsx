@@ -138,7 +138,7 @@ export function UserForm({ user, businessUnits, assignableRoles, notice }: UserF
           {e?.permissions && <p className="text-xs text-status-out">{e.permissions[0]}</p>}
           {role !== 'VIEWER' && (
             <p className="text-xs text-muted sm:col-span-3">
-              <span className="font-medium">Vender</span>: registar vendas nos pontos de stock deste utilizador que estão marcados para vender.
+              <span className="font-medium">Vender e faturar</span>: registar vendas e emitir as faturas nos pontos de stock deste utilizador que estão marcados para vender.
               {isSuperAdmin ? ' O Super Admin pode sempre vender.' : ''}
             </p>
           )}

@@ -36,7 +36,7 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
     <div className="space-y-5">
       <PageHeader
         title="Vendas"
-        description={`Vendas registadas nos pontos de venda, com saída imediata do stock · ${context.label}${context.stockPointId ? ` › ${context.sublabel}` : ''}`}
+        description={`Faturas emitidas nos pontos de venda, com saída imediata do stock · ${context.label}${context.stockPointId ? ` › ${context.sublabel}` : ''}`}
         actions={newButton}
       />
 
@@ -52,7 +52,7 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
             description={
               points.length === 0
                 ? 'Os seus pontos de stock não estão marcados para vender. Peça ao administrador para ativar a opção "Ponto de venda" no ponto de stock.'
-                : 'Registe uma venda: o stock sai de imediato e a venda fica numerada.'
+                : 'Registe uma venda: a fatura é emitida e o stock sai de imediato.'
             }
             action={newButton}
           />
@@ -63,9 +63,6 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
           </>
         )}
       </Card>
-      <p className="text-xs text-muted">
-        O documento de venda do StockMan não substitui a fatura. A fatura ao cliente continua a ser emitida no programa de faturação certificado.
-      </p>
     </div>
   );
 }

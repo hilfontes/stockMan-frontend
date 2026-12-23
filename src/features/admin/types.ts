@@ -143,5 +143,5 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   MANAGE_CATALOG: 'Gerir Catálogo',
   APPROVE_ADJUSTMENTS: 'Aprovar ajustes',
   VIEW_ALL_BUSINESS_UNITS: 'Ver todas as UN',
-  SELL: 'Vender',
+  SELL: 'Vender e faturar',
 };

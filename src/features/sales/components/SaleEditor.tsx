@@ -408,15 +408,15 @@ export function SaleEditor({ points, initialPointId, currency }: { points: SaleP
           Voltar
         </Button>
         <Button size="lg" onClick={() => setConfirmOpen(true)} disabled={!canSubmit}>
-          <ReceiptText aria-hidden /> Registar venda
+          <ReceiptText aria-hidden /> Emitir fatura
         </Button>
       </div>
 
       <Dialog
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
-        title="Registar venda"
-        description="Os produtos saem do stock de imediato. Só é possível desfazer anulando a venda."
+        title="Emitir fatura"
+        description="A fatura recebe o número seguinte da série e os produtos saem do stock de imediato. Só é possível desfazer anulando a fatura."
       >
         <div className="space-y-4">
           <dl className="grid grid-cols-2 gap-3 text-sm">
@@ -442,7 +442,7 @@ export function SaleEditor({ points, initialPointId, currency }: { points: SaleP
               Voltar
             </Button>
             <Button onClick={submit} disabled={pending}>
-              {pending ? <Loader2 className="animate-spin" aria-hidden /> : <ReceiptText aria-hidden />} Confirmar venda
+              {pending ? <Loader2 className="animate-spin" aria-hidden /> : <ReceiptText aria-hidden />} Confirmar e emitir
             </Button>
           </div>
         </div>

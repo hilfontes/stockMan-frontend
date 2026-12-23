@@ -10,7 +10,7 @@ export const PAYMENT_LABEL: Record<PaymentMethod, string> = {
 };
 
 export const SALE_STATUS_LABEL: Record<SaleStatus, string> = {
-  ISSUED: 'Registada',
+  ISSUED: 'Emitida',
   CANCELLED: 'Anulada',
 };
 

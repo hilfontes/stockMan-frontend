@@ -43,7 +43,7 @@ export function SaleFilters({ points }: { points: SalePoint[] }) {
         <label htmlFor="sf-search" className="sr-only">
           Pesquisar vendas
         </label>
-        <Input id="sf-search" name="search" type="search" defaultValue={params.get('search') ?? ''} placeholder="Nº da venda, cliente, NIF ou fatura" className="pl-9" />
+        <Input id="sf-search" name="search" type="search" defaultValue={params.get('search') ?? ''} placeholder="Nº da fatura, cliente ou NIF" className="pl-9" />
       </form>
       {points.length > 1 && (
         <div>
@@ -65,7 +65,7 @@ export function SaleFilters({ points }: { points: SalePoint[] }) {
           Estado
         </label>
         <Select id="sf-status" className="w-auto" value={params.get('estado') ?? ''} onChange={(e) => apply({ estado: e.target.value })}>
-          <option value="">Registadas e anuladas</option>
+          <option value="">Emitidas e anuladas</option>
           <option value="ISSUED">{SALE_STATUS_LABEL.ISSUED}s</option>
           <option value="CANCELLED">{SALE_STATUS_LABEL.CANCELLED}s</option>
         </Select>

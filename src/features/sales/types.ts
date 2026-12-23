@@ -1,6 +1,6 @@
 export type SaleStatus = 'ISSUED' | 'CANCELLED';
 export type PaymentMethod = 'CASH' | 'CARD' | 'TRANSFER' | 'OTHER';
-export type SaleAction = 'CANCEL' | 'SET_FISCAL_DOCUMENT';
+export type SaleAction = 'CANCEL';
 
 /** Ponto de stock onde o utilizador pode vender, com as regras de IVA da UN. */
 export interface SalePoint {
@@ -16,6 +16,9 @@ export interface SalePoint {
   businessUnitName: string;
   businessUnitNif: string | null;
   businessUnitAddress: string | null;
+  businessUnitPhone: string | null;
+  businessUnitEmail: string | null;
+  organizationName: string;
   taxRate: number;
   pricesIncludeTax: boolean;
 }
@@ -46,7 +49,6 @@ export interface SaleListRow {
   lineCount: number;
   taxTotal: number;
   total: number;
-  fiscalDocumentNumber: string | null;
   createdBy: { id: string; name: string };
 }
 
@@ -74,7 +76,6 @@ export interface SaleDetail {
     number: string;
     status: SaleStatus;
     total: number;
-    fiscalDocumentNumber: string | null;
     customerName: string;
     customerNif: string | null;
     customerPhone: string | null;
